@@ -80,7 +80,7 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({ currentLang, onBack })
             <button
               onClick={() => setSelectedArticle(null)}
               aria-label={ui.closeArticle}
-              className="absolute top-6 right-6 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+              className="absolute top-6 end-6 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

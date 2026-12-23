@@ -27,6 +27,8 @@ const labels: Record<string, DesignCopy> = {
   bg: { discover: 'Открий', questions: 'Въпроси', connect: 'Контакти', welcome: 'Тук си добре дошъл', showMore: 'Покажи още', showLess: 'Покажи по-малко' },
   zh: { discover: '发现', questions: '问题', connect: '联系', welcome: '欢迎你', showMore: '显示更多', showLess: '收起' },
   ja: { discover: '発見', questions: '質問', connect: '交わり', welcome: 'ようこそ', showMore: 'もっと見る', showLess: '閉じる' },
+  fa: { discover: 'کشف', questions: 'پرسش‌ها', connect: 'ارتباط', welcome: 'خوش آمدید', showMore: 'بیشتر', showLess: 'کمتر' },
+  ps: { discover: 'پلټنه', questions: 'پوښتنې', connect: 'اړیکه', welcome: 'ښه راغلاست', showMore: 'نور وښایاست', showLess: 'لږ وښایاست' },
   fil: { discover: 'Discover', questions: 'Questions', connect: 'Connect', welcome: 'Welcome ka dito', showMore: 'Show more', showLess: 'Show less' },
 };
 // Labels for one language. Unknown language code: use English.

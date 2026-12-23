@@ -14,7 +14,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({ video, curre
   <Modal label={video.title} onClose={onClose} className="max-w-4xl bg-slate-900">
     <div className="bg-slate-900 rounded-3xl overflow-hidden max-w-4xl w-full border border-slate-700 shadow-2xl relative">
       <div className="flex items-center justify-between p-4 px-6 border-b border-slate-800 text-white">
-        <h3 className="text-sm font-semibold truncate pr-4">{video.title}</h3>
+        <h3 className="text-sm font-semibold truncate pe-4">{video.title}</h3>
         <button
           onClick={onClose}
           aria-label={currentLang.ui.closeVideo}

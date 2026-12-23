@@ -67,7 +67,7 @@ export const zh: TranslatedContent = {
     crossReferences: '重要经文参照', thinkers: '推荐的思想家和学者', copied: '已复制！', copyAnswer: '复制完整回答',
     copyText: { question: '问题', summary: '摘要', answer: '详细回答', scriptures: '重要经文', thinkers: '推荐的护教学者' },
     btnPray: '作决志祷告', btnRead: '阅读经文', btnConnect: '寻找教会', btnShare: '分享此应用',
-    shareText: '用13种语言认识好消息，寻找信仰问题的回答。',
+    shareText: '用15种语言认识好消息，寻找信仰问题的回答。',
     linkCopied: '链接已复制！',
     closePrayer: '关闭祷告',
     prayerHeading: '领受神白白赐下的恩典',
@@ -208,7 +208,7 @@ export const zh: TranslatedContent = {
       content: [
         '搬到瑞士可能让人却步：四种国家语言、不同的地方规定、不易融入的社交圈。',
         '苏黎世、日内瓦、巴塞尔、伯尔尼和提契诺的基督徒群体是最欢迎新来者的地方之一。',
-        '无论你说德语、法语、意大利语、西班牙语、葡萄牙语、阿尔巴尼亚语、塞尔维亚语、菲律宾语、泰米尔语、保加利亚语、中文还是日语，都有充满活力的本地或国际教会等着欢迎你。',
+        '无论你说德语、法语、意大利语、西班牙语、葡萄牙语、阿尔巴尼亚语、塞尔维亚语、菲律宾语、泰米尔语、保加利亚语、中文、日语、达利语还是普什图语，都有充满活力的本地或国际教会等着欢迎你。',
         '使用本应用的“联系”板块，寻找附近的教会，认识其他信徒。',
       ],
       scriptureReferences: ['利未记 19:34', '希伯来书 10:24-25', '歌罗西书 3:11'],

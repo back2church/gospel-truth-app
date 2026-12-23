@@ -16,7 +16,7 @@ import { Connect } from './components/Connect.tsx';
 import { NextStepsSection } from './components/NextStepsSection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { PrayerModal } from './components/PrayerModal.tsx';
-import { APP_CONTENT, SUPPORTED_LANGUAGES } from './data.ts';
+import { APP_CONTENT, SUPPORTED_LANGUAGES, RTL_LANGUAGES } from './data.ts';
 
 // The app has 3 "pages". There is no router library: we only remember the page in the
 // URL hash (#videos, #resources), so the Back button of the phone works.
@@ -49,6 +49,7 @@ export default function App() {
   // Whenever the language changes: tell the browser (<html lang>) and save it for the next visit.
   useEffect(() => {
     document.documentElement.lang = selectedLangCode;
+    document.documentElement.dir = RTL_LANGUAGES.includes(selectedLangCode) ? 'rtl' : 'ltr';
     try { localStorage.setItem('gospel-language', selectedLangCode); } catch {}
   }, [selectedLangCode]);
 
@@ -176,7 +177,7 @@ export default function App() {
             <section className="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto pb-10">
               <button
                 onClick={() => openPage('resources')}
-                className="w-full flex items-center justify-between gap-3 bg-white/90 border border-slate-200/80 rounded-2xl p-5 text-left shadow-xs hover:border-sky-300 hover:shadow-md transition-all"
+                className="w-full flex items-center justify-between gap-3 bg-white/90 border border-slate-200/80 rounded-2xl p-5 text-start shadow-xs hover:border-sky-300 hover:shadow-md transition-all"
               >
                 <span className="flex items-center gap-3">
                   <BookOpen className="w-5 h-5 text-sky-700 shrink-0" aria-hidden="true" />
