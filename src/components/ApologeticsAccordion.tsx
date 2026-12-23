@@ -79,18 +79,18 @@ export const ApologeticsAccordion: React.FC<ApologeticsAccordionProps> = ({ curr
       <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 space-y-4">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={currentLang.apologeticsSection.searchPlaceholder}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all placeholder:text-slate-400"
+            className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all placeholder:text-slate-400"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 px-2 py-1"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 px-2 py-1"
             >
               {ui.clear}
             </button>
@@ -189,10 +189,10 @@ export const ApologeticsAccordion: React.FC<ApologeticsAccordionProps> = ({ curr
                 {/* Header Row */}
                 <button
                   onClick={() => toggleItem(item.id)}
-                  className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 focus:outline-none"
+                  className="w-full text-start p-5 sm:p-6 flex items-start justify-between gap-4 focus:outline-none"
                   aria-expanded={isExpanded}
                 >
-                  <div className="space-y-1.5 pr-2">
+                  <div className="space-y-1.5 pe-2">
                     {/* Zero-Pill unboxed metadata text */}
                     <div className="flex items-center gap-2 text-xs text-sky-700 font-medium">
                       <span>{getWorldviewLabel(item.worldview)}</span>

@@ -28,7 +28,7 @@ export const GospelScriptureSection: React.FC<GospelScriptureSectionProps> = ({c
     </div>
     <div className="reading-layout">
       <div className="scripture-reading">
-        {gospelMessage.verses.map(verse => <p key={verse.reference}><sup>{verse.reference.match(/\d+$/)?.[0]}</sup>{verse.text}</p>)}
+        {gospelMessage.verses.map(verse => <p key={verse.reference}><sup>{verse.reference.match(/\d+(?=\u2069?$)/)?.[0]}</sup>{verse.text}</p>)}
       </div>
       <div className="shorts-panel">
         <div className="shorts-frame">

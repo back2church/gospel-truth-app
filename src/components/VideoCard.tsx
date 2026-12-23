@@ -35,7 +35,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, currentLang, onPlay
   );
 
   const text = (
-    <div className="p-3 sm:p-4 min-w-0 flex-1 text-left">
+    <div className="p-3 sm:p-4 min-w-0 flex-1 text-start">
       <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 mb-1.5">
         <span className="font-semibold text-sky-700">{ui.topics[video.topic]}</span>
         <span aria-hidden="true">·</span>

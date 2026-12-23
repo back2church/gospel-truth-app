@@ -28,7 +28,7 @@ export const PrayerModal: React.FC<PrayerModalProps> = ({ isOpen, onClose, curre
         <button
           onClick={onClose}
           aria-label={ui.closePrayer}
-          className="absolute top-6 right-6 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="absolute top-6 end-6 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -86,7 +86,7 @@ export const PrayerModal: React.FC<PrayerModalProps> = ({ isOpen, onClose, curre
               {ui.welcomeLuke}
             </p>
 
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-left text-xs space-y-2 mb-6 text-slate-700">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-start text-xs space-y-2 mb-6 text-slate-700">
               <div className="font-semibold text-slate-900">{ui.whatNext}</div>
               <div>• {ui.next1}</div>
               <div>• {ui.next2}</div>
