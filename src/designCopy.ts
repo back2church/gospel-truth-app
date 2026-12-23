@@ -23,6 +23,10 @@ const labels: Record<string, DesignCopy> = {
   pt: { discover: 'Descobrir', questions: 'Perguntas', connect: 'Conectar', welcome: 'Você é bem-vindo aqui', showMore: 'Mostrar mais', showLess: 'Mostrar menos' },
   es: { discover: 'Descubrir', questions: 'Preguntas', connect: 'Conectar', welcome: 'Aquí eres bienvenido', showMore: 'Ver más', showLess: 'Ver menos' },
   sr: { discover: 'Otkrij', questions: 'Pitanja', connect: 'Poveži se', welcome: 'Ovde si dobrodošao', showMore: 'Prikaži više', showLess: 'Prikaži manje' },
+  ta: { discover: 'கண்டறி', questions: 'கேள்விகள்', connect: 'தொடர்பு', welcome: 'உங்களை வரவேற்கிறோம்', showMore: 'மேலும் காட்டு', showLess: 'குறைவாகக் காட்டு' },
+  bg: { discover: 'Открий', questions: 'Въпроси', connect: 'Контакти', welcome: 'Тук си добре дошъл', showMore: 'Покажи още', showLess: 'Покажи по-малко' },
+  zh: { discover: '发现', questions: '问题', connect: '联系', welcome: '欢迎你', showMore: '显示更多', showLess: '收起' },
+  ja: { discover: '発見', questions: '質問', connect: '交わり', welcome: 'ようこそ', showMore: 'もっと見る', showLess: '閉じる' },
   fil: { discover: 'Discover', questions: 'Questions', connect: 'Connect', welcome: 'Welcome ka dito', showMore: 'Show more', showLess: 'Show less' },
 };
 // Labels for one language. Unknown language code: use English.

@@ -1,3 +1,8 @@
+import { ta } from './lang/ta.ts';
+import { bg } from './lang/bg.ts';
+import { zh } from './lang/zh.ts';
+import { ja } from './lang/ja.ts';
+
 export interface ScriptureVerse {
   reference: string;
   text: string;
@@ -176,6 +181,9 @@ export interface LanguageContent {
   resources: ResourceArticle[];
 }
 
+// A language kept in its own file (src/lang): the video titles are listed in the same order as the English videos.
+export type TranslatedContent = Omit<LanguageContent, 'videos'> & { videoTitles: string[] };
+
 export const APP_NAME = 'Good News & Truth';
 
 // The only link in the "Connect" section.
@@ -195,11 +203,16 @@ export const BIBLE_JOHN_1: Record<string, string> = {
   es: 'https://www.bible.com/bible/149/JHN.1.RVR1960', // Reina-Valera 1960
   sr: 'https://www.bible.com/bible/1969/JHN.1.NSPL', // Novi srpski prevod, LATIN script (Siggi's decision, not Cyrillic)
   fil: 'https://www.bible.com/tl/bible/144/JHN.1.MBB05', // Magandang Balita Biblia 2005
+  ta: 'https://www.bible.com/bible/339/JHN.1.TAOVBSI', // Tamil O.V.
+  bg: 'https://www.bible.com/bible/23/JHN.1.BG1940', // Bulgarian 1940
+  zh: 'https://www.bible.com/bible/48/JHN.1.CUNPSS', // Chinese Union Version, simplified
+  ja: 'https://www.bible.com/bible/81/JHN.1.JA1955', // Colloquial Japanese 1955
 };
 
-// The 9 languages of the app (Romansh was removed on purpose, Siggi's decision 25 Oct 2026):
+// The 13 languages of the app (Romansh was removed on purpose, Siggi's decision 25 Oct 2026):
 // German (de), French (fr), Italian (it), English (en),
-// Albanian (sq), Portuguese (pt), Spanish (es), Serbian/Croatian (sr), Filipino (fil)
+// Albanian (sq), Portuguese (pt), Spanish (es), Serbian/Croatian (sr), Filipino (fil),
+// Tamil (ta), Bulgarian (bg), Chinese (zh), Japanese (ja)
 // A saved choice that is not in this list (for example an old 'rm') is ignored: the app then uses the browser language or English.
 
 export const SUPPORTED_LANGUAGES: {
@@ -272,9 +285,37 @@ export const SUPPORTED_LANGUAGES: {
     flag: '🇵🇭',
     welcomeCyclingText: 'Kumusta! Piliin ang language mo.',
   },
+  {
+    code: 'ta',
+    name: 'Tamil',
+    nativeName: 'தமிழ்',
+    flag: '🇱🇰',
+    welcomeCyclingText: ta.welcome,
+  },
+  {
+    code: 'bg',
+    name: 'Bulgarian',
+    nativeName: 'Български',
+    flag: '🇧🇬',
+    welcomeCyclingText: bg.welcome,
+  },
+  {
+    code: 'zh',
+    name: 'Chinese',
+    nativeName: '中文',
+    flag: '🇨🇳',
+    welcomeCyclingText: zh.welcome,
+  },
+  {
+    code: 'ja',
+    name: 'Japanese',
+    nativeName: '日本語',
+    flag: '🇯🇵',
+    welcomeCyclingText: ja.welcome,
+  },
 ];
 
-// Complete multilingual translation database for all 9 languages
+// Complete multilingual translation database (Tamil, Bulgarian, Chinese and Japanese are in src/lang)
 export const APP_CONTENT: Record<string, LanguageContent> = {
   // 1. GERMAN
   de: {
@@ -424,7 +465,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Bibel lesen',
       btnConnect: 'Gemeinde finden',
       btnShare: 'App teilen',
-      shareText: 'Entdecke die Gute Nachricht und Antworten auf Glaubensfragen in 9 Sprachen.',
+      shareText: 'Entdecke die Gute Nachricht und Antworten auf Glaubensfragen in 13 Sprachen.',
       linkCopied: 'Link in die Zwischenablage kopiert!',
       closePrayer: 'Gebet schliessen',
       prayerHeading: 'Gottes Geschenk der Gnade empfangen',
@@ -657,7 +698,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Der Umzug in die Schweiz kann einschüchternd wirken: vier Landessprachen, unterschiedliche lokale Regeln und eher private soziale Strukturen.',
           'Christliche Gemeinden in Zürich, Genf, Basel, Bern und im Tessin gehören zu den herzlichsten Anlaufstellen für Neuankömmlinge.',
-          'Ob du Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, Albanisch, Serbisch oder Filipino sprichst: Es gibt eine lebendige örtliche oder internationale Gemeinde, die dich willkommen heisst.',
+          'Ob du Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, Albanisch, Serbisch, Filipino, Tamil, Bulgarisch, Chinesisch oder Japanisch sprichst: Es gibt eine lebendige örtliche oder internationale Gemeinde, die dich willkommen heisst.',
           'Nutze den Bereich „Kontakt“ in dieser App, um eine Gemeinde in deiner Nähe zu finden und andere Gläubige zu treffen.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -813,7 +854,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Lire les Écritures',
       btnConnect: 'Trouver une église',
       btnShare: 'Partager cette application',
-      shareText: 'Découvrez la Bonne Nouvelle et des réponses aux questions de foi en 9 langues.',
+      shareText: 'Découvrez la Bonne Nouvelle et des réponses aux questions de foi en 13 langues.',
       linkCopied: 'Lien copié dans le presse-papiers !',
       closePrayer: 'Fermer la prière',
       prayerHeading: 'Recevoir le don gratuit de la grâce de Dieu',
@@ -1049,7 +1090,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'S’installer en Suisse peut sembler intimidant : quatre langues nationales, des règles locales différentes et des structures sociales plutôt discrètes.',
           'Les communautés chrétiennes de Zurich, Genève, Bâle, Berne et du Tessin comptent parmi les lieux les plus accueillants pour les nouveaux arrivants.',
-          'Que vous parliez allemand, français, italien, espagnol, portugais, albanais, serbe ou filipino, une église locale ou internationale dynamique n’attend que de vous accueillir.',
+          'Que vous parliez allemand, français, italien, espagnol, portugais, albanais, serbe, filipino, tamoul, bulgare, chinois ou japonais, une église locale ou internationale dynamique n’attend que de vous accueillir.',
           'Utilisez la section « Rencontrer » de cette application pour trouver une église près de chez vous et rencontrer d’autres croyants.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -1205,7 +1246,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Leggi le Scritture',
       btnConnect: 'Trova una chiesa',
       btnShare: 'Condividi questa app',
-      shareText: 'Scopri la Buona Notizia e le risposte alle domande sulla fede in 9 lingue.',
+      shareText: 'Scopri la Buona Notizia e le risposte alle domande sulla fede in 13 lingue.',
       linkCopied: 'Link copiato negli appunti!',
       closePrayer: 'Chiudi la preghiera',
       prayerHeading: 'Ricevere il dono gratuito della grazia di Dio',
@@ -1441,7 +1482,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Trasferirsi in Svizzera può sembrare intimidatorio: quattro lingue nazionali, regole locali diverse e strutture sociali piuttosto riservate.',
           'Le comunità cristiane di Zurigo, Ginevra, Basilea, Berna e del Ticino sono tra i luoghi più accoglienti per chi arriva.',
-          'Che tu parli tedesco, francese, italiano, spagnolo, portoghese, albanese, serbo o filippino, c’è una chiesa locale o internazionale viva che aspetta di accoglierti.',
+          'Che tu parli tedesco, francese, italiano, spagnolo, portoghese, albanese, serbo, filippino, tamil, bulgaro, cinese o giapponese, c’è una chiesa locale o internazionale viva che aspetta di accoglierti.',
           'Usa la sezione «Incontra» di questa app per trovare una chiesa vicino a te e incontrare altri credenti.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -1595,7 +1636,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Read scriptures',
       btnConnect: 'Find a church',
       btnShare: 'Share this app',
-      shareText: 'Explore the Good News and answers to faith questions in 9 languages.',
+      shareText: 'Explore the Good News and answers to faith questions in 13 languages.',
       linkCopied: 'Link copied to clipboard!',
       closePrayer: 'Close prayer',
       prayerHeading: 'Receiving God\'s free gift of grace',
@@ -1828,7 +1869,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Moving to Switzerland can feel intimidating: four national languages, different local rules, and private social structures.',
           'Christian communities across Zurich, Geneva, Basel, Bern, and Ticino are among the most welcoming hubs for newcomers.',
-          'Whether you speak German, French, Italian, Spanish, Portuguese, Albanian, Serbian, or Filipino, there is a thriving local or international church waiting to welcome you.',
+          'Whether you speak German, French, Italian, Spanish, Portuguese, Albanian, Serbian, Filipino, Tamil, Bulgarian, Chinese, or Japanese, there is a thriving local or international church waiting to welcome you.',
           'Use the Connect section of this app to find a church near you and meet other believers.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -1984,7 +2025,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Lexo Shkrimet',
       btnConnect: 'Gjej një kishë',
       btnShare: 'Ndaje këtë aplikacion',
-      shareText: 'Zbulo Lajmin e Mirë dhe përgjigje për pyetjet e besimit në 9 gjuhë.',
+      shareText: 'Zbulo Lajmin e Mirë dhe përgjigje për pyetjet e besimit në 13 gjuhë.',
       linkCopied: 'Lidhja u kopjua në clipboard!',
       closePrayer: 'Mbyll lutjen',
       prayerHeading: 'Pranimi i dhuratës falas të hirit të Perëndisë',
@@ -2220,7 +2261,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Zhvendosja në Zvicër mund të duket e frikshme: katër gjuhë kombëtare, rregulla lokale të ndryshme dhe struktura shoqërore mjaft të mbyllura.',
           'Komunitetet e krishtera në Cyrih, Gjenevë, Bazel, Bernë dhe Tiçino janë mes vendeve më mikpritëse për të porsaardhurit.',
-          'Qoftë se flet gjermanisht, frëngjisht, italisht, spanjisht, portugalisht, shqip, serbisht ose filipinisht, ka një kishë lokale ose ndërkombëtare të gjallë që pret të të mirëpresë.',
+          'Qoftë se flet gjermanisht, frëngjisht, italisht, spanjisht, portugalisht, shqip, serbisht, filipinisht, tamilisht, bullgarisht, kinezisht ose japonisht, ka një kishë lokale ose ndërkombëtare të gjallë që pret të të mirëpresë.',
           'Përdor pjesën «Lidhu» të këtij aplikacioni për të gjetur një kishë pranë teje dhe për të takuar besimtarë të tjerë.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -2376,7 +2417,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Ler as Escrituras',
       btnConnect: 'Encontrar uma igreja',
       btnShare: 'Compartilhar este app',
-      shareText: 'Descubra a Boa Notícia e respostas para perguntas de fé em 9 idiomas.',
+      shareText: 'Descubra a Boa Notícia e respostas para perguntas de fé em 13 idiomas.',
       linkCopied: 'Link copiado para a área de transferência!',
       closePrayer: 'Fechar a oração',
       prayerHeading: 'Receber o presente gratuito da graça de Deus',
@@ -2612,7 +2653,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Mudar-se para a Suíça pode parecer intimidador: quatro idiomas nacionais, regras locais diferentes e estruturas sociais bastante reservadas.',
           'As comunidades cristãs de Zurique, Genebra, Basileia, Berna e do Tessino estão entre os lugares mais acolhedores para quem acaba de chegar.',
-          'Quer você fale alemão, francês, italiano, espanhol, português, albanês, sérvio ou filipino, há uma igreja local ou internacional viva esperando para recebê-lo.',
+          'Quer você fale alemão, francês, italiano, espanhol, português, albanês, sérvio, filipino, tâmil, búlgaro, chinês ou japonês, há uma igreja local ou internacional viva esperando para recebê-lo.',
           'Use a seção «Conectar» deste app para encontrar uma igreja perto de você e conhecer outros crentes.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -2768,7 +2809,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Leer las Escrituras',
       btnConnect: 'Buscar una iglesia',
       btnShare: 'Compartir esta app',
-      shareText: 'Descubre la Buena Noticia y respuestas a preguntas de fe en 9 idiomas.',
+      shareText: 'Descubre la Buena Noticia y respuestas a preguntas de fe en 13 idiomas.',
       linkCopied: '¡Enlace copiado al portapapeles!',
       closePrayer: 'Cerrar la oración',
       prayerHeading: 'Recibir el regalo gratuito de la gracia de Dios',
@@ -3004,7 +3045,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Mudarse a Suiza puede resultar intimidante: cuatro idiomas nacionales, normas locales distintas y estructuras sociales bastante reservadas.',
           'Las comunidades cristianas de Zúrich, Ginebra, Basilea, Berna y el Tesino se cuentan entre los lugares más acogedores para los recién llegados.',
-          'Hables alemán, francés, italiano, español, portugués, albanés, serbio o filipino, hay una iglesia local o internacional viva esperando darte la bienvenida.',
+          'Hables alemán, francés, italiano, español, portugués, albanés, serbio, filipino, tamil, búlgaro, chino o japonés, hay una iglesia local o internacional viva esperando darte la bienvenida.',
           'Usa la sección «Conectar» de esta app para encontrar una iglesia cerca de ti y conocer a otros creyentes.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -3160,7 +3201,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Čitajte Sveto pismo',
       btnConnect: 'Pronađite crkvu',
       btnShare: 'Podelite ovu aplikaciju',
-      shareText: 'Otkrijte Dobru vest i odgovore na pitanja vere na 9 jezika.',
+      shareText: 'Otkrijte Dobru vest i odgovore na pitanja vere na 13 jezika.',
       linkCopied: 'Link je kopiran u clipboard!',
       closePrayer: 'Zatvori molitvu',
       prayerHeading: 'Primite Božiji besplatni dar milosti',
@@ -3396,7 +3437,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Useljenje u Švajcarsku može delovati zastrašujuće: četiri državna jezika, različita lokalna pravila i prilično povučene društvene strukture.',
           'Hrišćanske zajednice u Cirihu, Ženevi, Bazelu, Bernu i Tičinu spadaju među najgostoljubivija mesta za pridošlice.',
-          'Bilo da govorite nemački, francuski, italijanski, španski, portugalski, albanski, srpski ili filipinski, postoji živa lokalna ili međunarodna crkva koja jedva čeka da vas dočeka.',
+          'Bilo da govorite nemački, francuski, italijanski, španski, portugalski, albanski, srpski, filipinski, tamilski, bugarski, kineski ili japanski, postoji živa lokalna ili međunarodna crkva koja jedva čeka da vas dočeka.',
           'Koristite odeljak „Poveži se“ u ovoj aplikaciji da pronađete crkvu u svojoj blizini i upoznate druge vernike.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -3552,7 +3593,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
       btnRead: 'Basahin ang Bible',
       btnConnect: 'Maghanap ng church',
       btnShare: 'I-share ang app',
-      shareText: 'Alamin ang Good News at mga sagot sa mga tanong tungkol sa faith, sa 9 languages.',
+      shareText: 'Alamin ang Good News at mga sagot sa mga tanong tungkol sa faith, sa 13 languages.',
       linkCopied: 'Na-copy na ang link!',
       closePrayer: 'Isara ang prayer',
       prayerHeading: 'Tanggapin ang libreng regalo ng grace ng Diyos',
@@ -3786,7 +3827,7 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
         content: [
           'Nakakatakot minsan ang paglipat sa Switzerland: apat na national language, magkakaibang local na patakaran, at medyo private na social structure.',
           'Ang mga Christian community sa Zurich, Geneva, Basel, Bern, at Ticino ay ilan sa mga pinaka-welcoming para sa mga bagong dating.',
-          'Kahit German, French, Italian, Spanish, Portuguese, Albanian, Serbian, o Filipino ang salita mo, may masiglang local o international na church na handang tumanggap sa iyo.',
+          'Kahit German, French, Italian, Spanish, Portuguese, Albanian, Serbian, Filipino, Tamil, Bulgarian, Chinese, o Japanese ang salita mo, may masiglang local o international na church na handang tumanggap sa iyo.',
           'Gamitin ang Connect section ng app na ito para makahanap ng church malapit sa iyo at makilala ang ibang believers.',
         ],
         scriptureReferences: ['Leviticus 19:34', 'Hebrews 10:24-25', 'Colossians 3:11'],
@@ -3794,3 +3835,10 @@ export const APP_CONTENT: Record<string, LanguageContent> = {
     ],
   },
 };
+
+for (const { videoTitles, ...content } of [ta, bg, zh, ja]) {
+  APP_CONTENT[content.code] = {
+    ...content,
+    videos: APP_CONTENT.en.videos.map((video, i) => ({ ...video, title: videoTitles[i] ?? video.title })),
+  };
+}
