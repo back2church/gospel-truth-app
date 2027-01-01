@@ -10,9 +10,8 @@ interface HeroWelcomeProps {
 }
 export const HeroWelcome: React.FC<HeroWelcomeProps> = ({currentLang, onExploreGospel, onExploreApologetics}) => (
   <section id="hero" className="welcome-section">
-    <div className="welcome-glow" aria-hidden="true" />
     <div className="welcome-content">
-      <p className="eyebrow"><span className="welcome-dot" />{designCopy(currentLang.code).welcome}</p>
+      <p className="eyebrow">{designCopy(currentLang.code).welcome}</p>
       <h1>{currentLang.hero.subtitle}</h1>
       <p className="welcome-description">{currentLang.hero.description}</p>
       <div className="welcome-actions">

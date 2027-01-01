@@ -17,7 +17,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, currentLang, onPlay
   const { ui } = currentLang;
 
   const thumbnail = (
-    <div className={`relative bg-slate-900 overflow-hidden shrink-0 ${layout === 'row' ? 'w-36 sm:w-56 self-stretch min-h-[104px]' : 'aspect-video w-full'}`}>
+    <div className={`relative bg-black overflow-hidden shrink-0 ${layout === 'row' ? 'w-36 sm:w-56 self-stretch min-h-[104px]' : 'aspect-video w-full'}`}>
       <img
         src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
         alt=""
@@ -29,7 +29,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, currentLang, onPlay
         className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100"
       />
       <span className="absolute inset-0 flex items-center justify-center">
-        <Play aria-hidden="true" className="w-11 h-11 p-3 bg-white text-sky-700 rounded-full shadow-lg" />
+        <Play aria-hidden="true" className="w-11 h-11 p-3 bg-[#f26b1d] text-black rounded-full shadow-lg" />
       </span>
     </div>
   );
