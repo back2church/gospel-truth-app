@@ -117,13 +117,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative selection:bg-sky-200 selection:text-sky-900">
-      {/* Soft warm sun glow in the top-right corner (only decoration) */}
-      <div
-        className="pointer-events-none fixed top-0 right-0 w-[500px] h-[500px] rounded-full bg-gradient-to-br from-amber-200/35 via-sky-100/20 to-transparent blur-3xl z-0"
-        aria-hidden="true"
-      />
-      
+    <div className="min-h-screen flex flex-col relative selection:bg-orange-500 selection:text-black">
       {/* Navigation Header */}
       <Header
         currentLang={currentContent}
