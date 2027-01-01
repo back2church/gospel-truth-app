@@ -3,6 +3,7 @@ import { BookOpen, Clock, ArrowRight, X, Sparkles, Share2 } from 'lucide-react';
 import { ResourceArticle, LanguageContent } from '../data.ts';
 import { Modal } from './Modal.tsx';
 import { BackBar } from './BackBar.tsx';
+import { SiteTeachings } from './SiteTeachings.tsx';
 
 interface ResourceHubProps {
   currentLang: LanguageContent;
@@ -72,6 +73,8 @@ export const ResourceHub: React.FC<ResourceHubProps> = ({ currentLang, onBack })
           </div>
         ))}
       </div>
+
+      <SiteTeachings langCode={currentLang.code} />
 
       {/* Article Reading Modal */}
       {selectedArticle && (
